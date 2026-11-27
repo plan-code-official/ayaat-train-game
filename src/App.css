@@ -43,6 +43,11 @@ body {
     -webkit-tap-highlight-color: transparent;
 }
 
+#game-screen,
+#game-screen * {
+    font-family: 'Scheherazade New', 'Amiri', serif !important;
+}
+
 html,
 body,
 #root {
@@ -693,7 +698,7 @@ body,
     justify-content: center;
     cursor: grab;
     pointer-events: auto;
-    background-image: url('/answer_bg.png');
+    background-image: var(--answer-bg-url);
     background-size: 100% 100%;
     background-position: center;
     background-repeat: no-repeat;

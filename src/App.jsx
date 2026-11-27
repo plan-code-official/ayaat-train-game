@@ -3,6 +3,8 @@ import './App.css';
 import heartImg from './assets/heart.png';
 import daddcoinImg from './assets/daddcoin.webp';
 import exitButtonImg from './assets/ExitButton.svg';
+import bgImg from './assets/bg.png';
+import trackImg from './assets/track.png';
 import train1Img from '../Trian1.png';
 import train2Img from '../Trian2.png';
 import train3Img from '../Trian3.png';
@@ -259,8 +261,14 @@ export default function App() {
   };
 
   useEffect(() => {
-    preloadCelebrationAndResults();
-  }, []);
+    if (isLoading) return;
+    if (typeof window.requestIdleCallback === 'function') {
+      const id = window.requestIdleCallback(() => preloadCelebrationAndResults(), { timeout: 2000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const timer = setTimeout(() => preloadCelebrationAndResults(), 1000);
+    return () => clearTimeout(timer);
+  }, [isLoading]);
 
   useEffect(() => () => {
     if (resultMessageTimeoutRef.current) {
@@ -944,11 +952,11 @@ export default function App() {
 
   return (
     <div id="game-container" ref={containerRef} onPointerMove={handlePointerMove} onPointerDown={handlePointerDown}>
-      <div className="custom-bg" style={{ backgroundImage: 'url(/bg.png)' }} />
+      <div className="custom-bg" style={{ backgroundImage: `url(${bgImg})` }} />
 
 
 
-      <div className="custom-track" style={{ backgroundImage: 'url(/track.png)' }} />
+      <div className="custom-track" style={{ backgroundImage: `url(${trackImg})` }} />
 
       {screen === 'name' && (
         <WelcomeScreen
