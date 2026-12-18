@@ -175,7 +175,7 @@ export default function App() {
 
   const doRefresh = async () => {
     try {
-      const endpoints = ['/student/refresh', '/auth/refresh'];
+      const endpoints = ['/child/refresh', '/auth/refresh'];
       // Try the endpoint that worked last time first (and only), to avoid duplicate calls
       const order = refreshEndpointRef.current ? [refreshEndpointRef.current] : endpoints;
 
@@ -424,7 +424,7 @@ export default function App() {
       const token = await refreshAccessToken();
       if (!token) return null;
 
-      const sessionRes = await apiFetch(`${apiBaseUrl}/student/games/9/sessions?lessonId=${lessonId}`, {
+      const sessionRes = await apiFetch(`${apiBaseUrl}/child/games/9/sessions?lessonId=${lessonId}`, {
         method: 'POST'
       });
       if (sessionRes.ok) {
@@ -473,7 +473,7 @@ export default function App() {
       await startNewSession();
 
       // 2. Fetch Questions
-      const response = await apiFetch(`${apiBaseUrl}/student/games/9/questions?lessonId=${lessonId}`);
+      const response = await apiFetch(`${apiBaseUrl}/child/games/9/questions?lessonId=${lessonId}`);
 
       if (!response.ok) throw new Error('فشل في جلب البيانات من الخادم.');
       const resData = await response.json();
@@ -768,7 +768,7 @@ export default function App() {
 
     try {
       if (finalAnswers && finalAnswers.length > 0) {
-        await apiFetch(`${apiBaseUrl}/student/games/sessions/${sessionId}/submit-answers`, {
+        await apiFetch(`${apiBaseUrl}/child/games/sessions/${sessionId}/submit-answers`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json'
@@ -781,7 +781,7 @@ export default function App() {
         });
       }
 
-      const completeRes = await apiFetch(`${apiBaseUrl}/student/games/sessions/${sessionId}/complete`, {
+      const completeRes = await apiFetch(`${apiBaseUrl}/child/games/sessions/${sessionId}/complete`, {
         method: 'POST'
       });
 
